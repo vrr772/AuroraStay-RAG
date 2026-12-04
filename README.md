@@ -21,4 +21,20 @@ The notebook uses `Dataset/Data/evaluation.csv` and `Dataset/Data/test.csv` with
 
 ## Deployment
 
-The notebook exports a Flask backend and Streamlit frontend under `backend_files/` and `frontend_files/`. Set `AURORASTAY_API_URL` to the deployed backend URL when testing the API.
+The repository includes a GitHub Codespaces configuration. Add the following
+repository Codespaces secrets before creating a Codespace:
+
+- `OPENAI_API_KEY` (required for generated answers)
+- `OPENAI_API_BASE` (optional; omit it to use the standard OpenAI API)
+
+Open the repository and choose **Code → Codespaces → Create codespace on main**.
+The Codespace installs the dependencies, builds a FAISS index from the policy
+PDFs, and starts the API and Streamlit frontend. Forwarded ports 7860 and 8501
+are configured as public; share the port 8501 URL with reviewers.
+
+The first startup downloads the embedding model and may take several minutes.
+The API health check is at `/health`. For local development, run
+`bash scripts/setup.sh`, then `bash scripts/start_services.sh`.
+
+The `backend_files/` and `frontend_files/` export cells in the notebook remain
+available for the original Docker-based deployment workflow.

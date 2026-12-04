@@ -6,3 +6,6 @@ __pycache__/
 venv/
 .venv/
 backend_files/faiss_index/
+.run_logs/
+__pycache__/
+.cache/

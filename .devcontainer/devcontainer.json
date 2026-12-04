@@ -1,0 +1,19 @@
+{
+  "name": "AuroraStay RAG",
+  "image": "mcr.microsoft.com/devcontainers/python:1-3.11-bookworm",
+  "postCreateCommand": "bash scripts/setup.sh",
+  "postStartCommand": "bash scripts/start_services.sh",
+  "forwardPorts": [7860, 8501],
+  "portsAttributes": {
+    "7860": {
+      "label": "AuroraStay API",
+      "onAutoForward": "notify",
+      "visibility": "public"
+    },
+    "8501": {
+      "label": "AuroraStay web app",
+      "onAutoForward": "openBrowser",
+      "visibility": "public"
+    }
+  }
+}
