@@ -5,6 +5,7 @@ __pycache__/
 .ipynb_checkpoints/
 venv/
 .venv/
+.venv311/
 backend_files/faiss_index/
 .run_logs/
 __pycache__/
