@@ -1,1 +1,4 @@
-
+{
+  "OPENAI_API_KEY": "gl-U2FsdGVkX18qSWhQ54J1jYzx08NSLO3kASxpNQ5dHaGLRBttGDJNqHKwYIT/fwsz",
+  "OPENAI_API_BASE": "https://aibe.mygreatlearning.com/openai/v1"
+}
