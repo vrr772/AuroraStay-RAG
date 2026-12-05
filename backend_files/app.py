@@ -182,56 +182,6 @@ def answer_with_relevant_chunks():
 
 
 # ---------------------------------------------------------
-# Answer endpoint
-# ---------------------------------------------------------
-
-@rag_api.post("/v1/answer")
-def answer():
-    """
-    Handles POST requests to /v1/answer.
-
-    Example request:
-    {
-        "query": "What is the cancellation policy?",
-        "k": 3,
-        "model_name": "gpt-4o-mini",
-        "temperature": 0.0,
-        "top_p": 1.0,
-        "max_tokens": 512
-    }
-
-    Returns only the generated answer.
-    """
-
-    # Get JSON data from request body
-    data = request.get_json()
-
-    # Extract parameters
-    query = data["query"]
-    k = data.get("k", 2)
-    model_name = data.get("model_name", "gpt-4o-mini")
-    temperature = data.get("temperature", 0.0)
-    top_p = data.get("top_p", 1.0)
-    max_tokens = data.get("max_tokens", 512)
-
-    # Run the complete RAG pipeline
-    generated_answer, _ = rag(
-        query=query,
-        k=k,
-        model_name=model_name,
-        temperature=temperature,
-        top_p=top_p,
-        max_tokens=max_tokens,
-        vectorstore=vectorstore
-    )
-
-    # Return only the answer
-    return jsonify({
-        "answer": generated_answer
-    })
-
-
-# ---------------------------------------------------------
 # Run the Flask application
 # ---------------------------------------------------------
 
